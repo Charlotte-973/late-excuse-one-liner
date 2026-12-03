@@ -1,0 +1,26 @@
+#!/usr/bin/env python3
+"""Entry for make.fun bounty "Funniest Late Excuse: One Sentence, Judged".
+
+Writes one sentence, the funniest excuse for arriving late to a meeting,
+to /output/entry.txt (or $MAKEFUN_OUTPUT_DIR/entry.txt). Deterministic:
+the same bytes on every run. Standard library only, no network, no clock.
+"""
+
+import os
+
+SENTENCE = (
+    "Sorry I'm late, my GPS rerouted me through a medieval jousting "
+    "tournament and I lost to a knight named Greg."
+)
+
+
+def main() -> None:
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(out_dir, exist_ok=True)
+    path = os.path.join(out_dir, "entry.txt")
+    with open(path, "w", encoding="utf-8", newline="") as f:
+        f.write(SENTENCE)
+
+
+if __name__ == "__main__":
+    main()

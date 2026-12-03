@@ -9,14 +9,16 @@ the same bytes on every run. Standard library only, no network, no clock.
 import os
 
 SENTENCE = (
-    "Sorry I'm late, my GPS rerouted me through a medieval jousting "
-    "tournament and I lost to a knight named Greg."
+    "My GPS rerouted me through a medieval jousting tournament, where "
+    "a knight named Greg unhorsed me twice."
 )
 
 
 def main() -> None:
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
+    if not 1 <= len(SENTENCE) <= 199:
+        raise SystemExit("entry must be 1-199 characters")
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8", newline="") as f:
         f.write(SENTENCE)
